@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Sagar quadic formula file 
+  </h1>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quadratic Formula Solver</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    input {
+      margin: 5px;
+      padding: 6px;
+      width: 60px;
+    }
+    button {
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Quadratic Formula Solver</h2>
+  <p>Equation: ax² + bx + c = 0</p>
+
+  <input type="number" id="a" placeholder="a">
+  <input type="number" id="b" placeholder="b">
+  <input type="number" id="c" placeholder="c">
+  <br>
+
+  <button onclick="solve()">Solve</button>
+
+  <div class="result" id="output"></div>
+
+  <script>
+    function solve() {
+      let a = Number(document.getElementById("a").value);
+      let b = Number(document.getElementById("b").value);
+      let c = Number(document.getElementById("c").value);
+
+      if (a === 0) {
+        document.getElementById("output").innerHTML =
+          "❌ 'a' cannot be 0";
+        return;
+      }
+
+      let D = b*b - 4*a*c;
+
+      if (D < 0) {
+        document.getElementById("output").innerHTML =
+          "No real roots (Discriminant < 0)";
+      } else {
+        let x1 = (-b + Math.sqrt(D)) / (2*a);
+        let x2 = (-b - Math.sqrt(D)) / (2*a);
+
+        document.getElementById("output").innerHTML =
+          "Roots:<br>x₁ = " + x1 + "<br>x₂ = " + x2;
+      }
+    }
+  </script>
+
+</body>
+</html>
